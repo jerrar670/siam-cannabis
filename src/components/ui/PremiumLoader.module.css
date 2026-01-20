@@ -1,0 +1,79 @@
+.loaderContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+.logoContainer {
+    position: relative;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.monogram {
+    font-family: var(--font-display), sans-serif;
+    font-size: 8rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #fff;
+    position: relative;
+}
+
+/* Red Dot accent */
+.monogram::after {
+    content: '';
+    position: absolute;
+    bottom: 1rem;
+    right: -1rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    background-color: var(--primary);
+    border-radius: 50%;
+}
+
+.progressContainer {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.progressText {
+    font-family: var(--font-mono), monospace;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.loadingLabel {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+}
+
+/* Progress Bar Line */
+.progressBar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background-color: var(--primary);
+    width: 0%;
+}

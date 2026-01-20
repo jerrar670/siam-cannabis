@@ -19,6 +19,7 @@ import { ZoomRevealWhite } from '../components/animations/ZoomRevealWhite'
 import { Avatar3D } from '../components/3d/Avatar3D'
 import { FooterLando } from '../components/layout/FooterLando'
 import { BoldScrollingText } from '../components/animations/BoldScrollingText'
+import { useUIStore } from '@/stores/ui-store'
 import styles from './page.module.css'
 
 const gridItems = [
@@ -42,6 +43,7 @@ export default function Home() {
   const heroRef = useRef<HTMLDivElement>(null)
 
   const nextSectionRef = useRef<HTMLDivElement>(null)
+  const isAppLoaded = useUIStore((state) => state.isAppLoaded)
 
   useEffect(() => {
     // Force scroll to top on refresh
@@ -49,6 +51,8 @@ export default function Home() {
       window.history.scrollRestoration = 'manual'
       window.scrollTo(0, 0)
     }
+
+    if (!isAppLoaded) return // Wait for loader
 
     const ctx = gsap.context(() => {
 
@@ -88,7 +92,7 @@ export default function Home() {
     })
 
     return () => ctx.revert()
-  }, [])
+  }, [isAppLoaded])
 
   return (
     <div className={styles.page}>

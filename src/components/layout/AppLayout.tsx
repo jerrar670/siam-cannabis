@@ -1,9 +1,12 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLenis } from '@/lib/lenis'
 import { syncGSAPWithLenis } from '@/lib/gsap'
 import { Header } from './Header'
+import { AnimatePresence } from 'framer-motion'
+import { PremiumLoader } from '../ui/PremiumLoader'
+import { useUIStore } from '@/stores/ui-store'
 
 import { MenuOverlay } from './MenuOverlay'
 import { Scene } from '../three/Scene'
@@ -13,7 +16,9 @@ interface AppLayoutProps {
 }
 
 export function AppLayout({ children }: AppLayoutProps) {
-    const lenisRef = useLenis()
+    const lenis = useLenis()
+    const [isLoading, setIsLoading] = useState(true)
+    const setAppLoaded = useUIStore((state) => state.setAppLoaded)
 
     useEffect(() => {
         // Sync GSAP with Lenis after initialization
@@ -21,11 +26,28 @@ export function AppLayout({ children }: AppLayoutProps) {
             syncGSAPWithLenis()
         }, 100)
 
+        // Lock scroll while loading
+        if (isLoading && lenis.current) {
+            lenis.current.stop()
+        } else if (!isLoading && lenis.current) {
+            lenis.current.start()
+        }
+
         return () => clearTimeout(timer)
-    }, [])
+    }, [isLoading, lenis])
 
     return (
         <>
+            <AnimatePresence mode="wait">
+                {isLoading && (
+                    <PremiumLoader onLoadingComplete={() => {
+                        setIsLoading(false)
+                        // Allow a slight buffer for the curtain to fully clear before "Loaded" is true for animations
+                        setTimeout(() => setAppLoaded(true), 500)
+                    }} />
+                )}
+            </AnimatePresence>
+
             {/* 3D Background */}
             <Scene />
 
