@@ -1,0 +1,125 @@
+.page {
+    min-height: 100vh;
+}
+
+.hero {
+    padding: 10rem 0 4rem;
+    text-align: center;
+}
+
+.label {
+    display: inline-block;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--foreground-muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.info h2 {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+}
+
+.infoItem {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.infoItem span {
+    font-size: 1.5rem;
+}
+
+.infoItem strong {
+    display: block;
+    color: var(--foreground);
+    margin-bottom: 0.25rem;
+}
+
+.infoItem p {
+    margin: 0;
+    color: var(--foreground-muted);
+    line-height: 1.6;
+}
+
+.warning {
+    display: flex;
+    gap: 1rem;
+    background: rgba(234, 179, 8, 0.1);
+    border: 1px solid rgba(234, 179, 8, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+.warning span {
+    font-size: 1.25rem;
+}
+
+.warning p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--foreground-muted);
+}
+
+.warning strong {
+    color: var(--warning);
+}
+
+.map {
+    background: var(--background-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 400px;
+}
+
+.mapPlaceholder {
+    height: 100%;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--foreground-muted);
+}
+
+.mapPlaceholder span {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.mapPlaceholder p {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.mapPlaceholder small {
+    margin-top: 0.5rem;
+    opacity: 0.7;
+}

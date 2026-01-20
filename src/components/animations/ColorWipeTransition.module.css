@@ -1,0 +1,138 @@
+/* ========================================
+   Color Wipe Transition
+   Red to White with Text Reveal
+   ======================================== */
+
+.section {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Red Background (initial state) */
+.redBg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            #dc2626 0%,
+            #ef4444 50%,
+            #b91c1c 100%);
+    z-index: 1;
+}
+
+/* White Wipe (reveals over red) */
+.whiteBg {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+    z-index: 2;
+    transform-origin: bottom center;
+}
+
+/* Content Layer */
+.content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Decorative Lines */
+.decorLine {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ef4444, transparent);
+    margin: 1.5rem 0;
+}
+
+.decorLineTop {
+    background: linear-gradient(90deg, transparent, #ef4444, transparent);
+}
+
+.decorLineBottom {
+    background: linear-gradient(90deg, transparent, #000000, transparent);
+}
+
+/* Text Container */
+.textContainer {
+    overflow: hidden;
+}
+
+/* Text Line Wrapper (for animation) */
+.textLine {
+    display: block;
+    overflow: hidden;
+}
+
+/* Main Text */
+.mainText {
+    display: block;
+    font-size: clamp(4rem, 15vw, 12rem);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: #000000;
+    text-transform: uppercase;
+}
+
+/* Sub Text */
+.subText {
+    display: block;
+    font-size: clamp(3rem, 12vw, 10rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: transparent;
+    -webkit-text-stroke: 2px #ef4444;
+    text-transform: uppercase;
+}
+
+/* Label */
+.label {
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mainText {
+        font-size: clamp(2.5rem, 12vw, 6rem);
+    }
+
+    .subText {
+        font-size: clamp(2rem, 10vw, 5rem);
+        -webkit-text-stroke: 1.5px #ef4444;
+    }
+
+    .decorLine {
+        width: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mainText {
+        font-size: 2.5rem;
+    }
+
+    .subText {
+        font-size: 2rem;
+        -webkit-text-stroke: 1px #ef4444;
+    }
+
+    .label {
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+    }
+}

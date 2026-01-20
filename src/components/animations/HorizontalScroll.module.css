@@ -1,0 +1,151 @@
+.section {
+    position: relative;
+    height: 100vh;
+    /* Adjust based on number of items to control scroll speed */
+    background: var(--background);
+    z-index: 50;
+    /* Ensure it sits correctly in stack */
+}
+
+.stickyContainer {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* Background Text Overlay */
+.bgText {
+    position: absolute;
+    bottom: 5vh;
+    left: 5vw;
+    font-size: 15vw;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.02);
+    /* Very subtle */
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+    font-family: var(--font-sans);
+}
+
+.track {
+    display: flex;
+    gap: 6rem;
+    /* Increased gap */
+    padding: 0 5vw;
+    will-change: transform;
+    /* Performance Hint */
+}
+
+/* Intro/Outro Cards */
+.introCard,
+.outroCard {
+    width: 35vw;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+.bigTitle {
+    font-size: 6rem;
+    line-height: 0.85;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 2rem;
+    font-family: var(--font-sans);
+}
+
+.introDesc {
+    font-size: 1.1rem;
+    color: #888;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+.card {
+    position: relative;
+    height: 65vh;
+    /* Slightly taller */
+    width: 45vw;
+    /* Wider */
+    flex-shrink: 0;
+    overflow: hidden;
+    /* Essential for parallax */
+    border-radius: 2px;
+}
+
+/* Image Parallax Setup */
+.imageWrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.image {
+    width: 130%;
+    /* Wider than container for parallax movement */
+    height: 100%;
+    object-fit: cover;
+    transform: translateX(-15%);
+    /* Start slightly offset */
+    will-change: transform;
+    /* Removed hover scale to avoid conflict with parallax, or keep subtle */
+}
+
+.info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 2.5rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: white;
+    z-index: 2;
+}
+
+.category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 400;
+    /* More elegant */
+    font-family: 'Times New Roman', serif;
+    /* Matching header vibe */
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+/* Progress Bar */
+.progressBarContainer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 100;
+}
+
+.progressBar {
+    height: 100%;
+    background: var(--primary);
+    /* Neon red/yellow */
+    width: 100%;
+    transform-origin: left;
+    transform: scaleX(0);
+    /* Controlled by GSAP */
+}

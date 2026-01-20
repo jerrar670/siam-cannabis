@@ -1,0 +1,8 @@
+.container {
+    position: relative;
+    overflow: hidden;
+}
+
+.content {
+    will-change: transform;
+}

@@ -1,0 +1,120 @@
+.container {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.dark {
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+.light {
+    background: #ffffff;
+}
+
+.track {
+    display: flex;
+    gap: 0;
+    padding: 0 10vw;
+    will-change: transform;
+}
+
+.item {
+    flex-shrink: 0;
+    width: 33.333vw;
+    min-width: 350px;
+    max-width: 450px;
+    padding: 3rem 2rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 50vh;
+}
+
+.light .item {
+    border-left-color: rgba(0, 0, 0, 0.1);
+}
+
+.item:first-child {
+    border-left: none;
+}
+
+.number {
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    margin-bottom: 2rem;
+    color: var(--primary);
+    /* Red text */
+}
+
+.title {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+    color: #ffffff;
+}
+
+.light .title {
+    color: #0a0a0a;
+}
+
+.description {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.light .description {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* Floating particles */
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    animation: float 5s ease-in-out infinite;
+}
+
+.light .particle {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: translateY(-30px) scale(1.2);
+        opacity: 0.6;
+    }
+}
+
+@media (max-width: 768px) {
+    .item {
+        width: 80vw;
+        min-width: 280px;
+        padding: 2rem 1.5rem;
+    }
+}

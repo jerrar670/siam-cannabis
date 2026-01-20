@@ -1,0 +1,181 @@
+/* ========================================
+   Photo Fan Grid - Lando Norris Style
+   Left to Right Scroll Reveal
+   ======================================== */
+
+.section {
+    position: relative;
+    min-height: 100vh;
+    background: #ffffff;
+    overflow: hidden;
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Header - BIGGER to fit the page */
+.header {
+    text-align: center;
+    margin-bottom: 4rem;
+    z-index: 20;
+    padding-top: 2rem;
+}
+
+.label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: rgba(0, 0, 0, 0.4);
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.heading {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0;
+}
+
+.headingTop {
+    color: #000000;
+    display: block;
+}
+
+.headingBottom {
+    color: var(--primary, #ef4444);
+    display: block;
+}
+
+/* Cards Container */
+.cardsContainer {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Individual Card - Smaller, tighter fit */
+.card {
+    position: absolute;
+    width: 200px;
+    height: 280px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+        0 20px 40px -10px rgba(0, 0, 0, 0.6),
+        0 8px 16px -4px rgba(0, 0, 0, 0.4);
+    transition: box-shadow 0.3s ease;
+    will-change: transform, opacity;
+    cursor: pointer;
+    /* Center from which GSAP animates */
+    left: 50%;
+    top: 50%;
+    margin-left: -100px;
+    margin-top: -140px;
+}
+
+.card:hover {
+    box-shadow:
+        0 30px 60px -12px rgba(0, 0, 0, 0.7),
+        0 0 40px rgba(239, 68, 68, 0.2);
+}
+
+/* Card Image */
+.cardImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .cardImage {
+    transform: scale(1.05);
+}
+
+/* Gradient overlay */
+.cardOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            transparent 0%,
+            transparent 60%,
+            rgba(0, 0, 0, 0.25) 100%);
+    pointer-events: none;
+}
+
+/* Footer */
+.footer {
+    margin-top: 3rem;
+    text-align: center;
+    z-index: 20;
+}
+
+.footerText {
+    font-size: 1rem;
+    color: rgba(0, 0, 0, 0.6);
+    margin-bottom: 1.25rem;
+}
+
+.socialLinks {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.socialLink {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(0, 0, 0, 0.5);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 9999px;
+}
+
+.socialLink:hover {
+    color: var(--primary, #ef4444);
+    border-color: var(--primary, #ef4444);
+    background: rgba(239, 68, 68, 0.08);
+}
+
+/* Responsive - Tablets */
+@media (max-width: 1000px) {
+    .cardsContainer {
+        height: 350px;
+        transform: scale(0.8);
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 700px) {
+    .section {
+        padding: 3rem 1rem;
+    }
+
+    .cardsContainer {
+        height: 300px;
+        transform: scale(0.55);
+    }
+
+    .heading {
+        font-size: 1.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cardsContainer {
+        transform: scale(0.45);
+    }
+}

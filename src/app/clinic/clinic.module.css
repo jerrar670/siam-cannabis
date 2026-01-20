@@ -1,0 +1,150 @@
+.page {
+    min-height: 100vh;
+}
+
+.hero {
+    padding: 10rem 0 4rem;
+    text-align: center;
+}
+
+.label {
+    display: inline-block;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--foreground-muted);
+}
+
+.certGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.certCard {
+    background: var(--background-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.certCard:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.certIcon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.certCard h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.certCard p {
+    color: var(--foreground-muted);
+    margin: 0;
+}
+
+.practitioners {
+    background: var(--background-secondary);
+}
+
+.sectionTitle {
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.practGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.practCard {
+    background: var(--background);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.avatar {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.practCard h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.role {
+    color: var(--primary);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.specialty {
+    color: var(--foreground-muted);
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
+}
+
+.license {
+    font-size: 0.75rem;
+    color: var(--foreground-muted);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+}
+
+.hoursGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hoursCard {
+    background: var(--background-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 2rem;
+}
+
+.hoursCard h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.hoursCard p {
+    margin: 0.5rem 0;
+    color: var(--foreground-muted);
+}
+
+.hoursCard strong {
+    color: var(--foreground);
+}

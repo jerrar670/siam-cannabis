@@ -1,0 +1,159 @@
+.page {
+    min-height: 100vh;
+}
+
+.hero {
+    padding: 10rem 0 4rem;
+    text-align: center;
+}
+
+.label {
+    display: inline-block;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--foreground-muted);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.notice {
+    padding-bottom: 2rem;
+}
+
+.noticeBox {
+    display: flex;
+    gap: 1rem;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.noticeBox span {
+    font-size: 1.5rem;
+}
+
+.noticeBox strong {
+    display: block;
+    color: var(--info);
+    margin-bottom: 0.25rem;
+}
+
+.noticeBox p {
+    margin: 0;
+    color: var(--foreground-muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--background-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(34, 197, 94, 0.1);
+}
+
+.restricted {
+    border-color: rgba(234, 179, 8, 0.3);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.cardIcon {
+    font-size: 2.5rem;
+}
+
+.cardTitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.cardDesc {
+    color: var(--foreground-muted);
+    margin-bottom: 1rem;
+}
+
+.cardItems {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    flex-grow: 1;
+}
+
+.cardItems li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--foreground-muted);
+    font-size: 0.9375rem;
+}
+
+.cardItems li:last-child {
+    border-bottom: none;
+}
+
+.cardBadge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    color: var(--foreground-muted);
+}
+
+.lockIcon {
+    color: var(--warning);
+}
+
+.cta {
+    text-align: center;
+    padding: 6rem 0;
+    background: var(--background-secondary);
+}
+
+.cta h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.cta p {
+    color: var(--foreground-muted);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+}

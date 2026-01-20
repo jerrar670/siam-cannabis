@@ -1,0 +1,189 @@
+.page {
+    min-height: 100vh;
+    padding: 8rem 0 4rem;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+}
+
+.header p {
+    color: var(--foreground-muted);
+    margin: 0;
+}
+
+.logoutBtn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--foreground-muted);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.logoutBtn:hover {
+    border-color: var(--error);
+    color: var(--error);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mainSection h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.prescriptions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.rxCard {
+    background: var(--background-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+}
+
+.rxCard:hover {
+    border-color: var(--primary);
+}
+
+.rxHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.rxId {
+    font-size: 0.75rem;
+    color: var(--foreground-muted);
+    font-family: monospace;
+}
+
+.status {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 500;
+}
+
+.active {
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--primary);
+}
+
+.pending {
+    background: rgba(234, 179, 8, 0.1);
+    color: var(--warning);
+}
+
+.rxCard h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.75rem;
+}
+
+.rxMeta {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--foreground-muted);
+    margin-bottom: 1rem;
+}
+
+.viewBtn {
+    font-size: 0.875rem;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.quickActions {
+    background: var(--background-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+.quickActions h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.actionBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    color: var(--foreground-muted);
+    margin-bottom: 0.5rem;
+    transition: all 0.2s;
+}
+
+.actionBtn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--foreground);
+}
+
+.supplyCard {
+    background: var(--background-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+.supplyCard h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.supplyMeter {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+}
+
+.supplyFill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    border-radius: 4px;
+}
+
+.supplyCard p {
+    font-size: 0.875rem;
+    color: var(--foreground-muted);
+    margin: 0;
+}

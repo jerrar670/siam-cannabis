@@ -1,0 +1,157 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 1.5rem 0;
+    transition: all 0.4s ease;
+
+    /* Transparent Background - Only Text Showing */
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: none !important;
+}
+
+.header.scrolled {
+    padding: 1.25rem 0;
+    background: transparent !important;
+}
+
+/* Dark Mode - When over white/light backgrounds */
+.header.darkMode .logo,
+.header.darkMode .logoTextTop,
+.header.darkMode .logoTextBottom,
+.header.darkMode .monogram,
+.header.darkMode .desktopMenuBtn {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+.header.darkMode .menuIconSvg path {
+    stroke: #000000 !important;
+}
+
+.container {
+    max-width: 100%;
+    /* Wider width for Lando style */
+    margin: 0 auto;
+    padding: 0 3rem;
+    /* More side padding */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo - Stacked Serif */
+.logo {
+    display: flex;
+    text-decoration: none;
+    color: var(--foreground);
+    transition: color 0.4s ease;
+}
+
+.logoStack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 0.85;
+    /* Tight line height */
+}
+
+/* Target HoverReveal spans specifically if needed, but class is applied to container */
+.logoTextTop {
+    font-family: 'Times New Roman', serif;
+    /* Explicit Serif */
+    font-size: 2.5rem;
+    font-weight: 300;
+    /* Regular/Light weight looks more premium */
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.logoTextBottom {
+    font-family: 'Times New Roman', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--foreground);
+    /* Or can be slightly muted */
+}
+
+/* Center Area */
+.centerArea {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Right Area */
+.rightArea {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.monogram {
+    font-family: var(--font-sans);
+    font-size: 1.35rem;
+    /* Increased from 1rem as requested */
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--foreground);
+}
+
+/* Desktop Menu Button */
+.desktopMenuBtn {
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--foreground);
+    transition: transform 0.2s ease;
+}
+
+.desktopMenuBtn:hover {
+    transform: scale(1.1);
+}
+
+.menuIconSvg {
+    width: 28px;
+    /* Slightly larger */
+    height: 28px;
+    display: block;
+}
+
+
+/* Mobile Menu - Hidden by default on desktop */
+.mobileMenu {
+    display: none;
+    /* Only show on mobile via media query if distinct from Overlay */
+    /* ... existing mobile menu styles if needed fallback ... */
+}
+
+/* If we are using the Overlay globally, we might not need this separate mobileMenu? 
+   But keeping it just in case for now to avoid breaking imports/state. */
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    .logoTextTop,
+    .logoTextBottom {
+        font-size: 1.5rem;
+    }
+}

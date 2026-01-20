@@ -1,0 +1,410 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #050505;
+    color: #e8e6d9;
+    font-family: 'Inter', sans-serif;
+    padding: 2rem;
+    z-index: 200;
+    /* Higher than header */
+    display: flex;
+    flex-direction: column;
+
+    /* Animation initial state */
+    /* Animation initial state */
+    clip-path: circle(0% at 95% 5%);
+    opacity: 0;
+    pointer-events: none;
+    /* Delay hiding for reverse animation ?? handled by GSAP */
+}
+
+.overlay.open {
+    pointer-events: auto;
+}
+
+
+/* --- Header Bar --- */
+.headerBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.heroLogo {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Times New Roman', serif;
+    /* Match Header Serif */
+    line-height: 0.85;
+}
+
+.logoTop {
+    font-size: 2.5rem;
+    /* Adjusted to match regular Header size closer */
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.logoBottom {
+    font-size: 2.5rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    color: #e8e6d9;
+}
+
+/* Center Monogram (Absolute) */
+.centerArea {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    /* Let clicks pass through if overlapping, though z-index handles it */
+}
+
+/* Right Header Group (SC + Close Btn) */
+.rightHeader {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    /* Space between SC and Button */
+}
+
+.monogram {
+    font-size: 1rem;
+    /* Match Header size */
+    font-weight: 600;
+    font-family: var(--font-sans);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #e8e6d9;
+}
+
+.closeBtn {
+    width: 44px;
+    /* Match Header button size */
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d1f00a;
+    /* Neon Yellow */
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: #000;
+    border-radius: 4px;
+    transition: transform 0.2s ease;
+    pointer-events: auto;
+}
+
+.closeBtn:hover {
+    transform: scale(1.05);
+}
+
+/* --- Main Grid --- */
+.mainGrid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    flex: 1;
+    height: 100%;
+}
+
+/* Left Image Grid */
+.imageGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.2fr 1fr;
+    gap: 1.5rem;
+    height: 100%;
+}
+
+.gridItem {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    /* Slightly softer */
+    background: #111;
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.parallaxWrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.menuImage {
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.4s ease, opacity 0.4s ease;
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+.menuImage.active {
+    opacity: 1;
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+.menuImage.inactive {
+    opacity: 0.2;
+    filter: blur(2px) grayscale(100%);
+}
+
+.gridItem:hover .menuImage {
+    transform: scale(1.05);
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+.gridItem:hover .overlayText {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.overlayText {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    transform: translateY(10px);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    z-index: 10;
+    opacity: 0;
+    transition: all 0.5s ease;
+    letter-spacing: 0.2em;
+    pointer-events: none;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+}
+
+/* Show label when image is active via menu hover too */
+.menuImage.active+.overlayText {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.item1 {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+
+.item2 {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+}
+
+.item3 {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+}
+
+.item4 {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+}
+
+/* Right Nav Area */
+.navArea {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding-left: 2rem;
+    text-align: right;
+}
+
+/* Dim inactive links when hovering the container */
+.bigMenu:hover .bigMenuItem {
+    opacity: 0.3;
+    filter: blur(2px);
+}
+
+.bigMenu:hover .bigMenuItem:hover {
+    opacity: 1;
+    filter: blur(0);
+}
+
+.bigMenu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    /* Tighten gap */
+}
+
+.bigMenuItem {
+    font-size: 6rem;
+    /* Bigger */
+    font-weight: 900;
+    /* Boler */
+    text-transform: uppercase;
+    line-height: 0.85;
+    color: #666;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    display: inline-block;
+}
+
+.bigMenuItem a,
+.bigMenuItem .menuText {
+    text-decoration: none;
+    color: inherit;
+    /* Ensure HoverReveal inherits transparency */
+}
+
+.bigMenuItem:hover,
+.bigMenuItem.active {
+    color: #e8e6d9;
+}
+
+.squigglyLine {
+    position: absolute;
+    top: 50%;
+    left: -20px;
+    /* Extend slightly */
+    width: 120%;
+    height: 30px;
+    transform: translateY(-50%) scaleX(0.8);
+    pointer-events: none;
+    color: var(--primary);
+    /* Neon Red */
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+    transform-origin: center;
+}
+
+.bigMenuItem:hover .squigglyLine {
+    opacity: 1;
+    transform: translateY(-50%) scaleX(1);
+}
+
+/* Sub Info */
+/* Sub Info */
+.subInfo {
+    margin-top: 4rem;
+    /* More breathing room */
+    display: flex;
+    justify-content: flex-end;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.subInfo:hover {
+    opacity: 1;
+}
+
+.laurel {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #e8e6d9;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    font-family: var(--font-sans);
+    border: 1px solid rgba(232, 230, 217, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Footer Links */
+.footerLinks {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-end;
+    font-family: var(--font-sans);
+}
+
+/* Business Link - Secondary CTA */
+.footerLinks>a:first-child {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #fff;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.footerLinks>a:first-child::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0%;
+    height: 1px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.footerLinks>a:first-child:hover::after {
+    width: 100%;
+}
+
+.socials {
+    display: flex;
+    gap: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.socials a {
+    color: #888;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.socials a:hover {
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .mainGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .imageGrid {
+        display: none;
+    }
+
+    .headerBar {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .logoTop,
+    .logoBottom {
+        font-size: 2rem;
+    }
+
+    .bigMenuItem {
+        font-size: 3rem;
+    }
+}

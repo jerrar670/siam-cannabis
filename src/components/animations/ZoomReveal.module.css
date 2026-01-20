@@ -1,0 +1,62 @@
+.container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #000000;
+}
+
+.text {
+    position: absolute;
+    z-index: 10;
+    font-size: clamp(4rem, 15vw, 12rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    text-align: center;
+    /* Remove gradient on container, apply to span or main text if needed - actually applying to whole block is fine */
+    /* But sideText should probably be White */
+    color: var(--primary);
+    /* Main "DISCOVER" is primary if we use currentColor, but previously it was gradient */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    white-space: nowrap;
+    will-change: transform, opacity;
+}
+
+/* Re-apply gradient specifically to the main text node if strictly needed, 
+   but previously .text had the gradient. 
+   The React rendering puts {topText} {text} {bottomText} inside .text 
+   So everything will inherit the gradient unless we override. */
+
+.sideText {
+    font-size: clamp(1rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #ffffff;
+    /* Make surrounding text white for contrast */
+    -webkit-text-fill-color: #ffffff;
+    background: none;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    opacity: 0;
+}

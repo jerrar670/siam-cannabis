@@ -1,0 +1,123 @@
+.footer {
+    background: var(--background-secondary);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.compliance {
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.1) 0%, rgba(248, 113, 113, 0.1) 100%);
+    border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+    padding: 1.5rem 0;
+}
+
+.compliance>div {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.compliance span {
+    font-size: 1.5rem;
+}
+
+.compliance p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--foreground-muted);
+    max-width: 800px;
+}
+
+.main {
+    padding: 4rem 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+}
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.brand p {
+    color: var(--foreground-muted);
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo>span {
+    font-size: 2rem;
+}
+
+.logoName {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.logoTag {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.links h4 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--foreground);
+    margin-bottom: 1.25rem;
+}
+
+.links a,
+.links p {
+    display: block;
+    color: var(--foreground-muted);
+    font-size: 0.9375rem;
+    margin-bottom: 0.75rem;
+    transition: color 0.2s ease;
+}
+
+.links a:hover {
+    color: var(--primary);
+}
+
+.bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.5rem 0;
+}
+
+.bottom>div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.bottom p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--foreground-muted);
+}
+
+.warning {
+    color: var(--warning) !important;
+}

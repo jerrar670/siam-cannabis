@@ -1,0 +1,542 @@
+/* ========================================
+   Lando Norris Inspired Footer - Dark/Red Theme (Premium Exact)
+   ======================================== */
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle at 50% 30%, #1a1a1a 0%, #000000 80%);
+    color: #ffffff;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* 4-Column Grid Layout (Lando Style) */
+.mainContent {
+    flex: 1;
+    display: grid;
+    /* Adjusted Grid to bring sides closer to center ("Next to arms") */
+    grid-template-columns: 1fr 1.2fr 1.2fr 1fr;
+    column-gap: 0.5rem;
+    /* Tighter gap */
+    width: 100%;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 2vw;
+    /* Less side padding */
+    align-items: flex-start;
+    position: relative;
+    z-index: 10;
+    height: 100%;
+}
+
+/* ========================================
+   Side Columns (Nav & Socials)
+   ======================================== */
+.sideColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    /* Aligned LOWER to match 'arms'/'waist' of central image */
+    padding-top: 40vh;
+    z-index: 20;
+    height: 100%;
+    width: 100%;
+    /* Ensure full grid cell width for alignment */
+}
+
+.leftAlign {
+    grid-column: 1 / 2;
+    /* CHANGE: Right align to create 'solid edge' against image */
+    align-items: flex-end;
+    text-align: right;
+    /* Push content to the END of the grid cell (Right side) */
+    justify-self: stretch;
+    /* Stretch to fill, let flex align handle it */
+    padding-right: 0;
+    transform: translateX(8%);
+    /* Pull into center space (Tuned) */
+}
+
+.rightAlign {
+    grid-column: 4 / 5;
+    /* CHANGE: Left align to create 'solid edge' against image */
+    align-items: flex-start;
+    text-align: left;
+    /* Push content to the START of the grid cell (Left side) */
+    justify-self: stretch;
+    /* Stretch to fill, let flex align handle it */
+    padding-left: 0;
+    transform: translateX(-8%);
+    /* Pull into center space (Tuned) */
+}
+
+.columnLabel {
+    font-size: 0.75rem;
+    /* Smaller, sharper */
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    position: relative;
+    display: inline-block;
+}
+
+/* Lando style underline decoration */
+.columnLabel::after {
+    display: none;
+    /* Reference image doesn't show the red underline on these specific headers, cleaner look */
+}
+
+.rightAlign .columnLabel::after {
+    margin-left: auto;
+    /* Align line to right */
+}
+
+.navLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+/* Force children of navLinks to align correctly */
+.alignRight {
+    align-items: flex-end !important;
+    text-align: right !important;
+}
+
+.alignLeft {
+    align-items: flex-start !important;
+    text-align: left !important;
+}
+
+.navLink {
+    font-size: 1.8rem;
+    /* Slightly smaller than 2rem to balance */
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-decoration: none;
+    line-height: 0.9;
+    font-family: var(--font-display), sans-serif;
+    transition: all 0.2s ease-out;
+    opacity: 0.9;
+    /* Essential for reading over red marquee */
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
+}
+
+.navLink:hover {
+    color: var(--primary);
+    opacity: 1;
+    transform: none;
+    /* Lando site is stable */
+}
+
+/* Remove transform override on hover if it exists, keep simple */
+.rightAlign .navLink:hover {
+    transform: none;
+}
+
+.storeLink {
+    margin-top: 2rem;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+}
+
+/* ========================================
+   Center Column (Hero - Spans 2 Cols)
+   ======================================== */
+.centerColumn {
+    grid-column: 2 / span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    height: 100%;
+}
+
+.heroTextContainer {
+    display: none;
+    /* Deprecated in favor of marquee */
+}
+
+/* Red Background Marquee (Behind Image) */
+.heroMarqueeContainer {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100vw;
+    left: 50%;
+    margin-left: -50vw;
+    overflow: hidden;
+    z-index: 5;
+    /* Behind Image (10) */
+    white-space: nowrap;
+    opacity: 0.3;
+    /* Much subtler for readability */
+}
+
+.heroMarqueeTrack {
+    display: flex;
+    gap: 4rem;
+    animation: marqueeScroll 20s linear infinite;
+    align-items: center;
+}
+
+.heroMarqueeText {
+    font-size: clamp(4rem, 10vw, 8rem);
+    /* Smaller to fit better */
+    font-weight: 900;
+    color: var(--primary);
+    /* RED Text */
+    text-transform: uppercase;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    font-family: var(--font-display), sans-serif;
+}
+
+@keyframes marqueeScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.signature {
+    display: none;
+    /* Removed as part of clean up */
+}
+
+/* Central Image Area */
+/* Central Image Area */
+.centralImageContainer {
+    position: absolute;
+    bottom: 0;
+
+    /* --- MANUAL POSITIONING CONTROLS --- */
+
+    /* LEFT / RIGHT Center */
+    left: 50%;
+    transform: translateX(-38%);
+    /* Adjust to center head with logo */
+
+    /* UP / DOWN */
+    bottom: -5%;
+    /* Start at 0. Positive (e.g., 2rem) moves UP. Negative (e.g., -2rem) moves DOWN. */
+
+    /* SIZE */
+    width: 60%;
+    /* Bigger % = Bigger Image */
+
+    /* ----------------------------------- */
+
+    height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 10;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.centralImage {
+    max-width: none;
+}
+
+/* CTA Wrapper for Stable Hover */
+.ctaWrapper {
+    position: absolute;
+    bottom: 12%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 30;
+    /* Front */
+    pointer-events: none;
+    /* Let wrapper pass clicks */
+}
+
+/* Main CTA - Lando Style (Red Version) */
+.mainCta {
+    position: relative;
+    /* Ensure stacking context */
+    z-index: 30;
+    /* Above image */
+
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.2rem 2.5rem;
+    background: var(--primary);
+    /* Brand Red */
+    color: #ffffff;
+    /* White Text */
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    /* Heavy weight */
+    font-family: var(--font-display), sans-serif;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.4);
+    /* Red Glow */
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    overflow: hidden;
+    /* For shine effect */
+}
+
+.mainCta:hover {
+    transform: scale(1.08);
+    /* Stable scale, no translate fight */
+    box-shadow: 0 10px 30px rgba(209, 242, 0, 0.3);
+    /* Lime glow */
+    background: #e1ff00;
+}
+
+.arrowIcon {
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.mainCta:hover .arrowIcon {
+    transform: translateX(4px);
+    /* Subtle move */
+}
+
+/* ========================================
+   Marquee (Bottom)
+   ======================================== */
+/* ========================================
+   Bottom Logo/Ticker Marquee (Hollow Style)
+   ======================================== */
+.logoMarquee {
+    width: 100%;
+    overflow: hidden;
+    background: transparent;
+    padding: 1rem 0;
+    /* Clean, no borders */
+    position: relative;
+    z-index: 10;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.track {
+    display: flex;
+    gap: 4rem;
+    width: max-content;
+    animation: scroll 30s linear infinite;
+    /* Slower, smoother */
+}
+
+.logoMarquee span {
+    font-family: var(--font-display), sans-serif;
+    font-size: 5rem;
+    /* Massive Impact */
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+    /* Subtle stroke */
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+.logoMarquee:hover span {
+    opacity: 0.8;
+    color: rgba(255, 255, 255, 0.05);
+    /* Faint fill on hover */
+}
+
+.tickerSeparator {
+    color: var(--primary);
+    /* Red dot */
+    -webkit-text-stroke: 0;
+    font-size: 2rem;
+    vertical-align: middle;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ========================================
+   Bottom Bar (Copyright)
+   ======================================== */
+.bottomBarContainer {
+    width: 100%;
+    background: #000;
+}
+
+.bottomBar {
+    width: 100%;
+    background: #000;
+    /* Black bottom */
+    color: #444;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4vw;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.copyright {
+    opacity: 0.6;
+}
+
+.legalLinks {
+    display: flex;
+    gap: 2rem;
+}
+
+.legalLinks a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.legalLinks a:hover {
+    color: #fff;
+}
+
+/* Responsive */
+/* Responsive - Mobile Card Layout */
+@media (max-width: 1024px) {
+    .mainContent {
+        grid-template-columns: 1fr;
+        /* Massive top padding to clear the "SC" header comfortably */
+        padding: 12rem 2rem 4rem 2rem;
+        gap: 3rem;
+        text-align: center;
+        width: 100%;
+    }
+
+    /* Order: Content First, Image as Footer Anchor */
+    .sideColumn.leftAlign {
+        order: 1;
+    }
+
+    .sideColumn.rightAlign {
+        order: 2;
+    }
+
+    .centerColumn {
+        grid-column: 1;
+        order: 3;
+        /* Image goes to bottom */
+        width: 100%;
+        height: auto;
+        position: relative;
+        margin-top: 2rem;
+    }
+
+    /* Reset Mirroring Transforms & Alignment */
+    .sideColumn,
+    .leftAlign,
+    .rightAlign {
+        grid-column: 1;
+        width: 100%;
+        max-width: 100%;
+        transform: none !important;
+        text-align: center !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Refined Mobile Typography */
+    .navLink {
+        font-size: 1.5rem;
+        /* Clean, readable, not shouting */
+        margin-bottom: 0.5rem;
+    }
+
+    .columnLabel {
+        font-size: 0.85rem;
+        opacity: 0.7;
+        margin-bottom: 1.5rem;
+    }
+
+    .navLinks {
+        align-items: center !important;
+        text-align: center !important;
+        gap: 0.5rem;
+    }
+
+    /* Image Sizing for Mobile Footer Anchor */
+    .centralImageContainer {
+        position: relative;
+        left: auto;
+        transform: none;
+        width: 100%;
+        height: 40vh;
+        /* Visible but not dominating */
+        bottom: auto;
+        margin-bottom: 0;
+        opacity: 0.8;
+        /* Slight fade to blend */
+    }
+
+    /* Mobile CTA - Prominent but integrated */
+    .ctaWrapper {
+        position: relative;
+        bottom: auto;
+        order: 2;
+        /* Between links and image? Or just inside center column */
+        margin-top: -5rem;
+        /* Pull up over image slightly */
+        z-index: 20;
+        transform: none;
+        /* Reset desktop positioning */
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .mainCta {
+        font-size: 0.9rem;
+        padding: 1rem 2rem;
+        width: auto;
+    }
+
+    /* Ticker is decorative, can be smaller */
+    .logoMarquee span {
+        font-size: 3rem;
+    }
+
+    .heroMarqueeText {
+        font-size: 2rem;
+    }
+}

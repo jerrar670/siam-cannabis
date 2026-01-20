@@ -1,0 +1,190 @@
+.container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: #050505;
+    /* Deep Premium Gradient - Neutral/Red */
+    background-image:
+        radial-gradient(circle at 80% 20%, rgba(255, 68, 68, 0.05) 0%, transparent 40%),
+        /* Subtle Red Hint */
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
+    overflow: hidden;
+}
+
+.inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    /* More breathing room */
+    padding: 0 4vw;
+    width: 100%;
+    max-width: 1800px;
+    /* Wider container */
+    margin: 0 auto;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 1024px) {
+    .inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+.textBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.line {
+    font-size: clamp(4rem, 11vw, 9rem);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+    opacity: 0.3;
+    /* Default dim state */
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    text-transform: uppercase;
+    will-change: transform, opacity, color;
+    /* Clean, premium look - NO SHADOWS */
+    text-shadow: none;
+    filter: none;
+    /* Ensure no filters */
+}
+
+/* Side content - RIGHT SIDE */
+
+
+.sideContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem 0;
+    position: relative;
+    height: 450px;
+    /* Slightly taller */
+    padding-left: 2rem;
+}
+
+.sideItem {
+    position: absolute;
+    top: 50%;
+    left: 2rem;
+    /* Indent slightly */
+    transform: translateY(-50%);
+    width: 100%;
+    will-change: transform, opacity;
+}
+
+/* Side Item Styling */
+.subtitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    color: var(--primary);
+    /* Revert to RED (Primary) */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-shadow: none;
+    /* Ensure no shadow */
+}
+
+.subtitle::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--primary);
+    /* Revert to RED */
+    box-shadow: none;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+    max-width: 450px;
+    margin: 0;
+    font-weight: 400;
+}
+
+.verticalLine {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    /* Neon Gradient Fade */
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            var(--primary) 20%,
+            var(--primary) 80%,
+            transparent 100%);
+    opacity: 0.3;
+    z-index: 1;
+}
+
+@media (max-width: 1024px) {
+    .verticalLine {
+        display: none;
+    }
+
+    .line {
+        font-size: clamp(3rem, 15vw, 6rem);
+    }
+
+    .sideContent {
+        padding-left: 0;
+        height: auto;
+        min-height: 250px;
+    }
+
+    .sideItem {
+        position: relative;
+        top: auto;
+        left: 0;
+        transform: none;
+        margin-bottom: 3rem;
+    }
+}
+
+/* ========================================
+   THEME: Outline Red
+   ======================================== */
+.outlineRed .line {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
+    text-shadow: none;
+    font-family: 'Inter', sans-serif;
+    /* Optional: Ensure font matches */
+}
+
+/* Modifier for when GSAP makes it "Active" (We will animate color to red in JS) */
+
+.outlineRed .subtitle {
+    color: #ffffff;
+    /* White subtitles for contrast */
+}
+
+.outlineRed .subtitle::before {
+    background: #ffffff;
+}
+
+.outlineRed .verticalLine {
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            #ff4444 20%,
+            /* Red line */
+            #ff4444 80%,
+            transparent 100%);
+}
