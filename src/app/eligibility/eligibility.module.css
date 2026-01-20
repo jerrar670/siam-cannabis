@@ -1,144 +1,247 @@
 .page {
     min-height: 100vh;
+    background: #0a0a0a;
 }
 
+/* ============================================
+   HERO - Lando Style: Massive, Full Width
+   ============================================ */
 .hero {
-    padding: 10rem 0 4rem;
-    text-align: center;
+    padding: 15rem 0 8rem;
+    padding-left: 8vw;
+    padding-right: 8vw;
 }
 
-.label {
-    display: inline-block;
-    font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--primary);
-    margin-bottom: 1.5rem;
-}
-
-.title {
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 800;
-    line-height: 1;
-    margin-bottom: 1.5rem;
-}
-
-.subtitle {
-    font-size: 1.25rem;
-    color: var(--foreground-muted);
-    max-width: 500px;
-    margin: 0 auto;
-}
-
-.section {
-    padding: 4rem 0;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-}
-
-.card {
-    background: var(--background-secondary);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 16px;
-    padding: 2rem;
-    transition: all 0.3s ease;
-}
-
-.card:hover {
-    border-color: rgba(255, 255, 255, 0.1);
-    transform: translateY(-4px);
-}
-
-.cardHighlight {
-    border-color: var(--primary);
-    background: rgba(34, 197, 94, 0.05);
-}
-
-.cardIcon {
-    font-size: 2.5rem;
+.eyebrow {
     display: block;
-    margin-bottom: 1rem;
-}
-
-.cardTitle {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-}
-
-.cardContent {
-    color: var(--foreground-muted);
-    line-height: 1.6;
-    margin: 0;
-}
-
-.prohibited {
-    background: var(--background-secondary);
-    padding: 4rem 0;
-}
-
-.sectionTitle {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-size: 2rem;
-    margin-bottom: 0.75rem;
-}
-
-.warningIcon {
-    font-size: 2rem;
-}
-
-.sectionSubtitle {
-    color: var(--foreground-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--primary);
     margin-bottom: 2rem;
 }
 
-.prohibitedList {
-    list-style: none;
-    padding: 0;
+.heroTitle {
+    font-size: clamp(4rem, 15vw, 12rem);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.outline {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+    color: transparent;
+}
+
+/* ============================================
+   SECTION SHARED STYLES
+   ============================================ */
+.section {
+    padding: 6rem 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sectionHeader {
+    margin-bottom: 4rem;
+}
+
+.sectionTitle {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sectionSub {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0;
+}
+
+/* ============================================
+   ROW-BASED LIST (Like Lando Calendar)
+   ============================================ */
+.listContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.listRow {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    align-items: start;
+}
+
+.listRow:first-child {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rowNumber {
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.15);
+    line-height: 1;
+}
+
+.rowContent {
+    padding-top: 0.5rem;
+}
+
+.rowTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.01em;
+}
+
+.rowDesc {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+    line-height: 1.6;
     max-width: 600px;
+}
+
+/* ============================================
+   PROHIBITED SECTION
+   ============================================ */
+.prohibitedSection {
+    padding: 6rem 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.redDot {
+    width: 12px;
+    height: 12px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.prohibitedGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem 3rem;
+    margin-bottom: 4rem;
 }
 
 .prohibitedItem {
     display: flex;
     align-items: center;
     gap: 1rem;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.6);
     padding: 1rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    color: var(--foreground-muted);
 }
 
 .x {
-    color: var(--error);
-    font-weight: 700;
+    color: #ef4444;
+    font-weight: 800;
+    font-size: 1rem;
 }
 
-.warning {
+.warningBanner {
     display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.2);
-    border-radius: 12px;
-    padding: 1.5rem;
-    margin-top: 2rem;
-    max-width: 600px;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(239, 68, 68, 0.08);
+    border-left: 3px solid #ef4444;
+    padding: 1.5rem 2rem;
+    max-width: 700px;
 }
 
-.warning span {
+.warningIcon {
     font-size: 1.5rem;
+    color: #ef4444;
 }
 
-.warning p {
+.warningBanner p {
     margin: 0;
-    color: var(--foreground-muted);
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.5;
 }
 
-.warning strong {
-    color: var(--error);
+.warningBanner strong {
+    color: #ef4444;
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+.cta {
+    padding: 10rem 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+}
+
+.ctaTitle {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 2rem;
+}
+
+.ctaBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--primary);
+    color: #000;
+    padding: 1.25rem 2.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.ctaBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px -10px rgba(34, 197, 94, 0.5);
+}
+
+.ctaBtn span {
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+}
+
+.ctaBtn:hover span {
+    transform: translateX(4px);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .hero {
+        padding: 12rem 6vw 6rem;
+    }
+
+    .section,
+    .prohibitedSection,
+    .cta {
+        padding-left: 6vw;
+        padding-right: 6vw;
+    }
+
+    .listRow {
+        grid-template-columns: 60px 1fr;
+        gap: 1.5rem;
+    }
+
+    .rowNumber {
+        font-size: 2rem;
+    }
+
+    .rowTitle {
+        font-size: 1.25rem;
+    }
 }

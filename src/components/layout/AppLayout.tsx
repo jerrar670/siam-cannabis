@@ -54,11 +54,19 @@ export function AppLayout({ children }: AppLayoutProps) {
             {/* Lando-Style Menu Overlay */}
             <MenuOverlay />
 
-            {/* Header */}
-            <Header />
+            {/* Header - Hidden during load */}
+            <div style={{ visibility: isLoading ? 'hidden' : 'visible' }}>
+                <Header />
+            </div>
 
-            {/* Main Content */}
-            <main>{children}</main>
+            {/* Main Content - Hidden until loader exits to prevent flash */}
+            <main style={{
+                visibility: isLoading ? 'hidden' : 'visible',
+                opacity: isLoading ? 0 : 1,
+                transition: 'opacity 0.3s ease-out'
+            }}>
+                {children}
+            </main>
         </>
     )
 }
